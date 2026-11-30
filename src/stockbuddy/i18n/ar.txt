@@ -3222,3 +3222,330 @@
 = No volume data
 > لا توجد بيانات حجم
 
+= Holiday: 
+> عطلة: 
+
+= weekend
+> عطلة نهاية الأسبوع
+
+= closes early at %s
+> يغلق مبكراً عند %s
+
+= Lunch break
+> استراحة الغداء
+
+= Next closed:
+> الإغلاق القادم:
+
+= Closes early (%s):
+> يغلق مبكراً (%s):
+
+= Stock market holidays
+> عطلات أسواق الأسهم
+
+= No market holidays in the next %d days.
+> لا توجد عطلات للأسواق خلال الأيام الـ%d القادمة.
+
+= * = date not confirmed yet by the exchange. Holidays come from each exchange's calendar - check with your broker before trading around them.
+> * = تاريخ لم تؤكده البورصة بعد. العطلات مأخوذة من تقويم كل بورصة - تحقّق مع وسيطك قبل التداول حولها.
+
+= Economic news
+> الأخبار الاقتصادية
+
+= See market holidays
+> اعرض عطلات الأسواق
+
+= %s is closed today for a holiday (%s). Prices are from the last trading day; it opens again on %s.
+> %s مغلق اليوم بسبب عطلة (%s). الأسعار من آخر يوم تداول؛ يفتح مجدداً يوم %s.
+
+= %s closes early today, at %s local time (%s).
+> %s يغلق مبكراً اليوم عند %s بالتوقيت المحلي (%s).
+
+= The US market is closed today for a holiday (%s). It opens again on %s.
+> السوق الأمريكية مغلقة اليوم بسبب عطلة (%s). تفتح مجدداً يوم %s.
+
+= Today the US market closes early, at %s New York time (%s).
+> اليوم تغلق السوق الأمريكية مبكراً عند %s بتوقيت نيويورك (%s).
+
+= Decide your exit BEFORE buying: e.g. sell at +30%% profit or -30%% loss. Today the market closes early, so close your trade before %s.
+> حدّد خروجك قبل الشراء: مثلاً بِع عند ربح +30%% أو خسارة -30%%. اليوم تغلق السوق مبكراً، فأغلق صفقتك قبل %s.
+
+=  (substitute)
+>  (بديل)
+
+= All Souls' Day
+> يوم الموتى
+
+= Anzac Day
+> يوم أنزاك
+
+= Australia Day
+> يوم أستراليا
+
+= Autumnal Equinox Day
+> يوم الاعتدال الخريفي
+
+= Bakri Id
+> عيد الأضحى
+
+= Black Consciousness Day
+> يوم الوعي الأسود
+
+= Boxing Day
+> يوم الصناديق
+
+= Buddha's Birthday
+> عيد ميلاد بوذا
+
+= Canada Day
+> يوم كندا
+
+= Carnival
+> الكرنفال
+
+= Children's Day
+> يوم الطفل
+
+= Ching Ming Festival
+> مهرجان تشينغ مينغ
+
+= Christmas
+> عيد الميلاد
+
+= Christmas Eve
+> ليلة عيد الميلاد
+
+= Chung Yeung Festival
+> مهرجان تشونغ يونغ
+
+= Chuseok
+> تشوسوك
+
+= Civic Holiday
+> العطلة المدنية
+
+= Coming of Age Day
+> يوم بلوغ سن الرشد
+
+= Constitution Day
+> يوم الدستور
+
+= Corpus Christi
+> عيد القربان
+
+= Culture Day
+> يوم الثقافة
+
+= Day after Chung Yeung Festival
+> اليوم التالي لمهرجان تشونغ يونغ
+
+= Day after Mid-Autumn Festival
+> اليوم التالي لعيد منتصف الخريف
+
+= Day after Thanksgiving
+> اليوم التالي لعيد الشكر
+
+= Day before Independence Day
+> اليوم السابق لعيد الاستقلال
+
+= Diwali
+> ديوالي
+
+= Diwali Balipratipada
+> ديوالي بالي براتيبادا
+
+= Dr. Ambedkar Jayanti
+> ذكرى ميلاد أمبيدكار
+
+= Dragon Boat Festival
+> مهرجان قوارب التنين
+
+= Dussehra
+> دسهرا
+
+= Early May bank holiday
+> عطلة أوائل مايو المصرفية
+
+= Easter Monday
+> اثنين الفصح
+
+= Emperor's Birthday
+> عيد ميلاد الإمبراطور
+
+= Family Day
+> يوم العائلة
+
+= First weekday after Christmas
+> أول يوم عمل بعد عيد الميلاد
+
+= Gandhi Jayanti
+> ذكرى ميلاد غاندي
+
+= Ganesh Chaturthi
+> غانيش تشاتورثي
+
+= Good Friday
+> الجمعة العظيمة
+
+= Greenery Day
+> يوم الخضرة
+
+= Guru Nanak Jayanti
+> ذكرى ميلاد غورو ناناك
+
+= HKSAR Establishment Day
+> يوم تأسيس منطقة هونغ كونغ الإدارية
+
+= Hangul Day
+> يوم الهانغول
+
+= Holi
+> هولي
+
+= Independence Day
+> عيد الاستقلال
+
+= Independence Movement Day
+> يوم حركة الاستقلال
+
+= Juneteenth
+> جونتينث
+
+= King's Birthday
+> عيد ميلاد الملك
+
+= Labor Day
+> عيد العمال
+
+= Labor Thanksgiving Day
+> يوم شكر العمل
+
+= Labour Day
+> عيد العمال
+
+= Liberation Day
+> يوم التحرير
+
+= Local elections
+> الانتخابات المحلية
+
+= Lunar New Year
+> رأس السنة القمرية
+
+= Lunar New Year's Eve
+> عشية رأس السنة القمرية
+
+= Maharashtra Day
+> يوم ماهاراشترا
+
+= Marine Day
+> يوم البحر
+
+= Martin Luther King Jr. Day
+> يوم مارتن لوثر كينغ
+
+= Memorial Day
+> يوم الذكرى
+
+= Mid-Autumn Festival
+> عيد منتصف الخريف
+
+= Mountain Day
+> يوم الجبل
+
+= Muharram
+> محرم
+
+= National Day
+> العيد الوطني
+
+= National Foundation Day
+> يوم التأسيس الوطني
+
+= National holiday
+> عطلة وطنية
+
+= New Year holidays
+> عطلة رأس السنة
+
+= New Year's Day
+> رأس السنة
+
+= New Year's Eve
+> ليلة رأس السنة
+
+= Our Lady of Aparecida
+> سيدة أباريسيدا
+
+= Peace Memorial Day
+> يوم ذكرى السلام
+
+= Presidents' Day
+> يوم الرؤساء
+
+= Qingming Festival
+> مهرجان تشينغمينغ
+
+= Republic Day
+> يوم الجمهورية
+
+= Respect for the Aged Day
+> يوم احترام المسنين
+
+= Seollal
+> سولال
+
+= Showa Day
+> يوم شووا
+
+= Shri Mahavir Jayanti
+> ماهافير جايانتي
+
+= Shri Ram Navami
+> رام نافامي
+
+= Sports Day
+> يوم الرياضة
+
+= Spring Festival
+> عيد الربيع
+
+= Spring bank holiday
+> عطلة الربيع المصرفية
+
+= Summer bank holiday
+> عطلة الصيف المصرفية
+
+= Taiwan Restoration Day
+> يوم استعادة تايوان
+
+= Teachers' Day
+> يوم المعلم
+
+= Thanksgiving
+> عيد الشكر
+
+= Tiradentes Day
+> يوم تيرادينتس
+
+= Tomb Sweeping Day
+> يوم تنظيف القبور
+
+= Tuen Ng Festival
+> مهرجان توين نغ
+
+= Vernal Equinox Day
+> يوم الاعتدال الربيعي
+
+= Victoria Day
+> يوم فيكتوريا
+
+= Year-end market holiday
+> عطلة نهاية العام للسوق
+
+= This file is too big (more than 20 MB).
+> هذا الملف كبير جداً (أكثر من 20 ميغابايت).
+
+= Next closed
+> الإغلاق القادم
+

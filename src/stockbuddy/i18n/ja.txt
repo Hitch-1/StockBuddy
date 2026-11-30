@@ -3222,3 +3222,330 @@
 = No volume data
 > 出来高データなし
 
+= Holiday: 
+> 休場： 
+
+= weekend
+> 週末
+
+= closes early at %s
+> %sに早期終了
+
+= Lunch break
+> 昼休み
+
+= Next closed:
+> 次の休場日：
+
+= Closes early (%s):
+> 早期終了（%s）：
+
+= Stock market holidays
+> 株式市場の休場日
+
+= No market holidays in the next %d days.
+> 今後%d日間に休場日はありません。
+
+= * = date not confirmed yet by the exchange. Holidays come from each exchange's calendar - check with your broker before trading around them.
+> * = 取引所がまだ確定していない日付。休場日は各取引所のカレンダーに基づきます。前後で取引する前に証券会社で確認してください。
+
+= Economic news
+> 経済ニュース
+
+= See market holidays
+> 休場日を見る
+
+= %s is closed today for a holiday (%s). Prices are from the last trading day; it opens again on %s.
+> %sは本日休場です（%s）。価格は直近の取引日のものです。次の取引日は%sです。
+
+= %s closes early today, at %s local time (%s).
+> %sは本日、現地時間%sに早期終了します（%s）。
+
+= The US market is closed today for a holiday (%s). It opens again on %s.
+> 米国市場は本日休場です（%s）。次の取引日は%sです。
+
+= Today the US market closes early, at %s New York time (%s).
+> 本日、米国市場はニューヨーク時間%sに早期終了します（%s）。
+
+= Decide your exit BEFORE buying: e.g. sell at +30%% profit or -30%% loss. Today the market closes early, so close your trade before %s.
+> 買う前に出口を決めましょう：例えば+30%%で利確、-30%%で損切り。本日は早期終了なので%sまでに決済してください。
+
+=  (substitute)
+>  （振替）
+
+= All Souls' Day
+> 死者の日
+
+= Anzac Day
+> アンザック・デー
+
+= Australia Day
+> オーストラリア・デー
+
+= Autumnal Equinox Day
+> 秋分の日
+
+= Bakri Id
+> イード・アル＝アドハー
+
+= Black Consciousness Day
+> 黒人意識の日
+
+= Boxing Day
+> ボクシング・デー
+
+= Buddha's Birthday
+> 釈迦誕生日
+
+= Canada Day
+> カナダ・デー
+
+= Carnival
+> カーニバル
+
+= Children's Day
+> こどもの日
+
+= Ching Ming Festival
+> 清明節
+
+= Christmas
+> クリスマス
+
+= Christmas Eve
+> クリスマス・イブ
+
+= Chung Yeung Festival
+> 重陽節
+
+= Chuseok
+> 秋夕（チュソク）
+
+= Civic Holiday
+> シビック・ホリデー
+
+= Coming of Age Day
+> 成人の日
+
+= Constitution Day
+> 憲法記念日
+
+= Corpus Christi
+> 聖体祭
+
+= Culture Day
+> 文化の日
+
+= Day after Chung Yeung Festival
+> 重陽節の翌日
+
+= Day after Mid-Autumn Festival
+> 中秋節の翌日
+
+= Day after Thanksgiving
+> 感謝祭の翌日
+
+= Day before Independence Day
+> 独立記念日の前日
+
+= Diwali
+> ディワリ
+
+= Diwali Balipratipada
+> ディワリ（バリプラティパダ）
+
+= Dr. Ambedkar Jayanti
+> アンベードカル生誕記念日
+
+= Dragon Boat Festival
+> 端午節
+
+= Dussehra
+> ダシャラー
+
+= Early May bank holiday
+> 5月初旬のバンクホリデー
+
+= Easter Monday
+> イースター・マンデー
+
+= Emperor's Birthday
+> 天皇誕生日
+
+= Family Day
+> ファミリー・デー
+
+= First weekday after Christmas
+> クリスマス後の最初の平日
+
+= Gandhi Jayanti
+> ガンディー生誕記念日
+
+= Ganesh Chaturthi
+> ガネーシャ祭
+
+= Good Friday
+> 聖金曜日
+
+= Greenery Day
+> みどりの日
+
+= Guru Nanak Jayanti
+> グル・ナーナク生誕祭
+
+= HKSAR Establishment Day
+> 香港特別行政区成立記念日
+
+= Hangul Day
+> ハングルの日
+
+= Holi
+> ホーリー祭
+
+= Independence Day
+> 独立記念日
+
+= Independence Movement Day
+> 三一節
+
+= Juneteenth
+> ジューンティーンス
+
+= King's Birthday
+> 国王誕生日
+
+= Labor Day
+> レイバー・デー
+
+= Labor Thanksgiving Day
+> 勤労感謝の日
+
+= Labour Day
+> 労働節
+
+= Liberation Day
+> 光復節
+
+= Local elections
+> 地方選挙
+
+= Lunar New Year
+> 旧正月
+
+= Lunar New Year's Eve
+> 旧正月の前日
+
+= Maharashtra Day
+> マハーラーシュトラの日
+
+= Marine Day
+> 海の日
+
+= Martin Luther King Jr. Day
+> キング牧師記念日
+
+= Memorial Day
+> メモリアル・デー
+
+= Mid-Autumn Festival
+> 中秋節
+
+= Mountain Day
+> 山の日
+
+= Muharram
+> ムハッラム
+
+= National Day
+> 国慶節
+
+= National Foundation Day
+> 建国記念の日
+
+= National holiday
+> 国民の休日
+
+= New Year holidays
+> 年末年始休業
+
+= New Year's Day
+> 元日
+
+= New Year's Eve
+> 大晦日
+
+= Our Lady of Aparecida
+> アパレシーダの聖母の日
+
+= Peace Memorial Day
+> 和平記念日
+
+= Presidents' Day
+> 大統領の日
+
+= Qingming Festival
+> 清明節
+
+= Republic Day
+> 共和国記念日
+
+= Respect for the Aged Day
+> 敬老の日
+
+= Seollal
+> ソルラル（旧正月）
+
+= Showa Day
+> 昭和の日
+
+= Shri Mahavir Jayanti
+> マハーヴィーラ生誕祭
+
+= Shri Ram Navami
+> ラーマ・ナヴァミ
+
+= Sports Day
+> スポーツの日
+
+= Spring Festival
+> 春節
+
+= Spring bank holiday
+> 春のバンクホリデー
+
+= Summer bank holiday
+> 夏のバンクホリデー
+
+= Taiwan Restoration Day
+> 台湾光復節
+
+= Teachers' Day
+> 教師節
+
+= Thanksgiving
+> 感謝祭
+
+= Tiradentes Day
+> チラデンテスの日
+
+= Tomb Sweeping Day
+> 清明節
+
+= Tuen Ng Festival
+> 端午節
+
+= Vernal Equinox Day
+> 春分の日
+
+= Victoria Day
+> ヴィクトリア・デー
+
+= Year-end market holiday
+> 年末休場日
+
+= This file is too big (more than 20 MB).
+> このファイルは大きすぎます（20MB超）。
+
+= Next closed
+> 次の休場日
+

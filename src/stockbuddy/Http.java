@@ -27,6 +27,14 @@ public final class Http {
     /** Forget downloaded pages (used before a fresh refresh). */
     public static void clearCache() { CACHE.clear(); }
 
+    /** The most a single answer may be (bigger ones are ignored). */
+    static final int MAX_BYTES = 12 * 1024 * 1024;
+
+    /** The address with API keys hidden, for messages. */
+    static String safe(String url) {
+        return url.replaceAll("(?i)(token|apikey|api_key|key)=[^&]*", "$1=***");
+    }
+
     /** Returns the page text, or null if the site could not be reached. Never throws. */
     public static String get(String url) {
         String cached = CACHE.get(url);
@@ -43,6 +51,7 @@ public final class Http {
     public static String request(String method, String url, String authHeader, String formBody, String userAgent) {
         HttpURLConnection c = null;
         try {
+            if (!url.startsWith("https://") && !url.startsWith("http://")) return null;   // web addresses only
             c = (HttpURLConnection) new URL(url).openConnection();
             c.setRequestMethod(method);
             c.setConnectTimeout(10_000);
@@ -60,7 +69,7 @@ public final class Http {
             }
             int code = c.getResponseCode();
             if (code < 200 || code >= 300) {
-                Log.debug("HTTP " + code + " for " + url.replaceAll("token=[^&]*", "token=***"));
+                Log.debug("HTTP " + code + " for " + safe(url));
                 return null;
             }
             InputStream in = c.getInputStream();
@@ -69,11 +78,14 @@ public final class Http {
                 ByteArrayOutputStream buf = new ByteArrayOutputStream();
                 byte[] b = new byte[16384];
                 int n;
-                while ((n = is.read(b)) > 0) buf.write(b, 0, n);
+                while ((n = is.read(b)) > 0) {
+                    buf.write(b, 0, n);
+                    if (buf.size() > MAX_BYTES) { Log.debug("Answer too big, ignored: " + safe(url)); return null; }   // also stops "zip bombs"
+                }
                 return new String(buf.toByteArray(), StandardCharsets.UTF_8);
             }
         } catch (Exception e) {
-            Log.debug("Could not reach " + url.replaceAll("token=[^&]*", "token=***") + " (" + e.getClass().getSimpleName() + ")");
+            Log.debug("Could not reach " + safe(url) + " (" + e.getClass().getSimpleName() + ")");
             return null;
         } finally {
             if (c != null) c.disconnect();

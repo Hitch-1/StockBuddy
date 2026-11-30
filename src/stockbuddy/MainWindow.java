@@ -389,12 +389,13 @@ public class MainWindow extends JFrame {
         worldUpdated = label(" ", k.font(Font.PLAIN, 12), k.muted());
         top.add(worldUpdated);
         p.add(top, BorderLayout.NORTH);
-        worldModel = new DefaultTableModel(new Object[]{I18n.tr("Market"), I18n.tr("Index price"), I18n.tr("Today"), I18n.tr("Last month"), I18n.tr("Status"), I18n.tr("Local time"), I18n.tr("Country")}, 0) {
+        worldModel = new DefaultTableModel(new Object[]{I18n.tr("Market"), I18n.tr("Index price"), I18n.tr("Today"), I18n.tr("Last month"), I18n.tr("Status"), I18n.tr("Next closed"), I18n.tr("Local time"), I18n.tr("Country")}, 0) {
             @Override public boolean isCellEditable(int r, int c) { return false; }
             @Override public Class<?> getColumnClass(int c) { return c >= 1 && c <= 3 ? Double.class : String.class; }
         };
         JTable t = table(k, worldModel);
         t.getColumnModel().getColumn(0).setPreferredWidth(300);
+        t.getColumnModel().getColumn(5).setPreferredWidth(230);
         t.setToolTipText(I18n.tr("Double-click a market to see all its stocks"));
         t.addMouseListener(new MouseAdapter() {
             @Override public void mouseClicked(MouseEvent e) {
@@ -938,7 +939,7 @@ public class MainWindow extends JFrame {
         worldMood.setText(WorldMarkets.mood(a.markets));
         worldModel.setRowCount(0);
         for (WorldMarkets.Market m : a.markets)
-            worldModel.addRow(new Object[]{I18n.tr(m.name), m.price, m.changePct, m.monthPct, m.isOpenNow() ? I18n.tr("OPEN") : I18n.tr("closed"), m.localTime(), I18n.tr(m.country)});
+            worldModel.addRow(new Object[]{I18n.tr(m.name), m.price, m.changePct, m.monthPct, m.statusText(), nextClosed(m), m.localTime(), I18n.tr(m.country)});
         long t = WorldMarkets.lastPriceUpdate;
         worldUpdated.setText(a.demo ? I18n.tr("Practice data - made-up numbers.")
                 : t == 0 ? I18n.tr("Index prices update every minute while StockBuddy is open.")
@@ -1177,6 +1178,14 @@ public class MainWindow extends JFrame {
     }
 
     // =============================================================== small helpers
+    /** "Thu 24 Dec - Christmas Eve (closes 13:00)" for the World Markets table. */
+    private static String nextClosed(WorldMarkets.Market m) {
+        MarketHolidays.Day h = m.nextHoliday();
+        if (h == null) return "";
+        String when = h.date.format(java.time.format.DateTimeFormatter.ofPattern("EEE d MMM", I18n.locale()));
+        return when + " - " + h.label() + (h.estimated ? "*" : "") + (h.closedAllDay() ? "" : " (" + I18n.trf("closes early at %s", h.earlyClose.toString()) + ")");
+    }
+
     private JEditorPane htmlPane() {
         HtmlView.swing = true;
         JEditorPane p = new JEditorPane("text/html", "") {
@@ -1188,7 +1197,7 @@ public class MainWindow extends JFrame {
         p.addHyperlinkListener(e -> {
             String d = e.getDescription();
             if (e.getEventType() != javax.swing.event.HyperlinkEvent.EventType.ACTIVATED || d == null) return;
-            if (d.startsWith("http")) { try { Desktop.getDesktop().browse(new java.net.URI(d)); } catch (Exception ex) { JOptionPane.showMessageDialog(this, d); } return; }
+            if (d.startsWith("http://") || d.startsWith("https://")) { try { Desktop.getDesktop().browse(new java.net.URI(d)); } catch (Exception ex) { JOptionPane.showMessageDialog(this, d); } return; }
             if (d.startsWith("sb://trackdays/")) { Settings.set("track.days", Integer.parseInt(d.substring("sb://trackdays/".length()))); refreshContent(); return; }
             if (d.startsWith("sb://allmarket/") || d.startsWith("sb://market/")) {
                 Settings.set("allstocks.market", d.substring(d.lastIndexOf('/') + 1));
@@ -1265,6 +1274,7 @@ public class MainWindow extends JFrame {
         t.setBackground(k.panel());
         t.setForeground(k.text());
         DefaultTableCellRenderer r = new DefaultTableCellRenderer() {
+            { putClientProperty("html.disable", Boolean.TRUE); }   // names from the internet are shown as plain text, never as HTML
             @Override public Component getTableCellRendererComponent(JTable tb, Object v, boolean sel, boolean foc, int row, int col) {
                 String name = tb.getColumnName(col);
                 Object shown = v;
@@ -1287,7 +1297,7 @@ public class MainWindow extends JFrame {
                         double sc = (Double) tb.getValueAt(row, scoreCol);
                         fg = sc >= 20 ? k.good() : sc <= -20 ? k.bad() : k.warn();
                     }
-                    if (s.equals(I18n.tr("OPEN"))) fg = k.good();
+                    if (s.startsWith(I18n.tr("OPEN"))) fg = k.good(); else if (s.startsWith(I18n.tr("Holiday: "))) fg = k.warn();
                     else if (s.equals(I18n.tr("closed"))) fg = k.muted();
                 }
                 setForeground(fg);

@@ -37,10 +37,30 @@ public final class HtmlView {
             if (at > 0) html = html.substring(0, at + 5) + I18n.tr("<p><b style='color:") + k.accent() + I18n.tr("'>Showing only: ") + esc(WorldStocks.marketName(p.market))
                     + "</b>" + hint + "</p>" + html.substring(at + 5);
         }
+        String closedNote = closedTodayNote(p.market);
+        if (closedNote != null) {
+            int at = html.indexOf("</h1>");
+            if (at > 0) html = html.substring(0, at + 5) + "<p class=banner><b>&#128197; " + esc(closedNote) + "</b> <a href='sb://page/calendar'>" + esc(tr("See market holidays")) + " &rarr;</a></p>" + html.substring(at + 5);
+        }
         if (p.newsWarning == null) return html;
         String banner = I18n.tr("<p class=banner><b>&#9888; ") + esc(p.newsWarning) + I18n.tr("</b> <a href='sb://page/calendar'>See the Economic Calendar &rarr;</a></p>");
         int at = html.indexOf("</h1>");
         return at < 0 ? html : html.substring(0, at + 5) + banner + html.substring(at + 5);
+    }
+
+    /** "The US market is closed today (Thanksgiving)..." for the chosen market (US when showing all markets), or null. */
+    static String closedTodayNote(String market) {
+        String sym = market == null ? "^GSPC" : market;
+        java.time.ZoneId zone = java.time.ZoneId.of("America/New_York");
+        for (WorldMarkets.Market m : WorldMarkets.all()) if (m.symbol.equals(sym)) zone = java.time.ZoneId.of(m.zone);
+        java.time.LocalDate today = java.time.LocalDate.now(zone);
+        MarketHolidays.Day h = MarketHolidays.on(sym, today);
+        if (h == null) return null;
+        String place = WorldStocks.marketName(sym);
+        if (h.closedAllDay())
+            return trf("%s is closed today for a holiday (%s). Prices are from the last trading day; it opens again on %s.", place, h.label(),
+                    MarketHolidays.nextTradingDay(sym, today).format(java.time.format.DateTimeFormatter.ofPattern("EEEE d MMMM", I18n.locale())));
+        return trf("%s closes early today, at %s local time (%s).", place, h.earlyClose.toString(), h.label());
     }
 
     /** True in the desktop app (Swing shows the pages), false on phones (WebView). */
@@ -95,10 +115,10 @@ public final class HtmlView {
             if (i.risk != null) b.append(I18n.tr("<p class=warn><b>Risk:</b> ")).append(esc(i.risk)).append("</p>");
             if (i.stock != null && i.kind != Advisor.Kind.ZERO_DTE) {
                 String t = esc(i.stock.ticker);
-                b.append(I18n.tr("<p><a href='sb://stock/")).append(t).append(I18n.tr("'>Full explanation and chart for ")).append(t).append(I18n.tr(" &rarr;</a>"))
-                 .append(I18n.tr(" &nbsp;&middot;&nbsp; <a href='sb://alert/")).append(t).append(I18n.tr("'>&#128276; Set a price alert</a>"));
+                b.append(I18n.tr("<p><a href='sb://stock/")).append(esc(t)).append(I18n.tr("'>Full explanation and chart for ")).append(esc(t)).append(I18n.tr(" &rarr;</a>"))
+                 .append(I18n.tr(" &nbsp;&middot;&nbsp; <a href='sb://alert/")).append(esc(t)).append(I18n.tr("'>&#128276; Set a price alert</a>"));
                 if ("USD".equals(i.stock.currency) && i.stock.ticker.indexOf('.') < 0)
-                    b.append(I18n.tr(" &nbsp;&middot;&nbsp; <a href='sb://pbuy/")).append(t).append(I18n.tr("'>Paper-trade it (pretend money)</a>"));
+                    b.append(I18n.tr(" &nbsp;&middot;&nbsp; <a href='sb://pbuy/")).append(esc(t)).append(I18n.tr("'>Paper-trade it (pretend money)</a>"));
                 b.append("</p>");
             }
             b.append(I18n.tr("</div>"));
@@ -135,13 +155,50 @@ public final class HtmlView {
         b.append(I18n.tr("<div class=card><table class=grid><tr><th>Market</th><th class=num>Price</th><th class=num>Today</th><th class=num>Month</th></tr>"));
         for (WorldMarkets.Market m : a.markets) {
             b.append(I18n.tr("<tr><td><a href='sb://market/")).append(esc(m.symbol)).append("'><b>").append(esc(tr(m.name))).append(I18n.tr("</b></a><br><span style='font-size:10pt' class="))
-             .append(m.isOpenNow() ? I18n.tr("good>") + tr("OPEN") : I18n.tr("muted>") + tr("closed"))
+             .append(m.isOpenNow() ? "good>" : m.holidayToday() != null && m.holidayToday().closedAllDay() ? "warn>" : "muted>").append(esc(m.statusText()))
              .append(I18n.tr("</span><span class=muted style='font-size:10pt'> &middot; ")).append(m.localTime()).append(I18n.tr("</span></td><td class=num><b>"))
+             .append(nextHolidayLine(m))
              .append(WorldMarkets.price(m.price)).append(I18n.tr("</b></td><td class=num>")).append(pct(m.changePct)).append(I18n.tr("</td><td class=num>")).append(pct(m.monthPct)).append(I18n.tr("</td></tr>"));
         }
         b.append(I18n.tr("</table></div><p class=muted>") + tr("Tap a market to see all its stocks.") + I18n.tr("</p><p><a href='sb://page/worldstocks'>The biggest companies of each market, and where to buy them &rarr;</a></p>")
-                + I18n.tr("<p class=muted>An \"index\" is a basket of a country's biggest companies. Asian markets open first, then Europe, then the Americas.</p>"));
+                + I18n.tr("<p class=muted>An \"index\" is a basket of a country's biggest companies. Asian markets open first, then Europe, then the Americas.</p>")
+                + "<p class=muted style='font-size:10pt'>" + tr("* = date not confirmed yet by the exchange. Holidays come from each exchange's calendar - check with your broker before trading around them.") + "</p>");
         return page(k, b.toString());
+    }
+
+    /** "Next closed: Fri 25 Dec (Christmas)" under a market, if a holiday is coming within 2 weeks. */
+    private static String nextHolidayLine(WorldMarkets.Market m) {
+        MarketHolidays.Day h = m.nextHoliday();
+        if (h == null || h.date.isAfter(java.time.LocalDate.now().plusDays(30))) return "";
+        String when = h.date.format(java.time.format.DateTimeFormatter.ofPattern("EEE d MMM", I18n.locale()));
+        String what = h.closedAllDay() ? tr("Next closed:") : trf("Closes early (%s):", h.earlyClose.toString());
+        return "<br><span class=warn style='font-size:10pt'>" + esc(what) + " " + esc(when) + " (" + esc(h.label()) + (h.estimated ? "*" : "") + ")</span>";
+    }
+
+    /** Holidays and early closes in all 16 markets over the next 'days' days, for the calendar page. */
+    static String holidaySection(Palette k, Analyzer a, int days) {
+        java.util.Map<java.time.LocalDate, java.util.List<String>> byDay = new java.util.TreeMap<>();
+        java.util.Set<String> seen = new java.util.HashSet<>();
+        for (WorldMarkets.Market m : a.markets) {
+            for (MarketHolidays.Day h : MarketHolidays.upcoming(m.symbol, java.time.LocalDate.now(), days)) {
+                String place = tr(m.country);
+                if (!seen.add(h.date + place + h.name)) continue;   // the 3 US indexes share one calendar
+                String txt = "<b>" + esc(place) + "</b> " + esc(h.label()) + (h.estimated ? "*" : "")
+                        + (h.closedAllDay() ? " - " + esc(tr("closed")) : " - " + esc(trf("closes early at %s", h.earlyClose.toString())));
+                byDay.computeIfAbsent(h.date, x -> new java.util.ArrayList<>()).add(txt);
+            }
+        }
+        StringBuilder b = new StringBuilder("<h2>" + esc(tr("Stock market holidays")) + "</h2><div class=card>");
+        if (byDay.isEmpty()) b.append(esc(trf("No market holidays in the next %d days.", days)));
+        else {
+            b.append("<table class=grid>");
+            for (java.util.Map.Entry<java.time.LocalDate, java.util.List<String>> e : byDay.entrySet())
+                b.append("<tr><td style='white-space:nowrap'><b>").append(esc(e.getKey().format(java.time.format.DateTimeFormatter.ofPattern("EEE d MMM", I18n.locale()))))
+                 .append("</b></td><td>").append(String.join("<br>", e.getValue())).append("</td></tr>");
+            b.append("</table>");
+        }
+        b.append("<p class=muted style='font-size:10pt'>").append(esc(tr("* = date not confirmed yet by the exchange. Holidays come from each exchange's calendar - check with your broker before trading around them."))).append("</p></div>");
+        return b.toString();
     }
 
     /** Your price alerts. */
@@ -225,6 +282,8 @@ public final class HtmlView {
         b.append(I18n.tr("<p class=muted>Big economic news (inflation, jobs, interest rates) can move whole markets in seconds - especially ")
                 + I18n.tr("<b class=bad>high-impact</b> events. Times are shown in your own time zone. Source: ForexFactory")
                 + (a.demo ? I18n.tr(" <span class=warn>(practice data)</span>") : "") + ".</p>");
+        b.append(holidaySection(k, a, 35));
+        b.append("<h2>").append(esc(tr("Economic news"))).append("</h2>");
         if (a.events.isEmpty()) return page(k, b.append(I18n.tr("<div class=card>No calendar data right now. Check the Data Sources page.</div>")).toString());
         java.util.List<EconomicCalendar.Event> big = EconomicCalendar.todaysBigUsEvents(a.events);
         if (!big.isEmpty()) b.append(I18n.tr("<p class=banner><b>&#9888; Big US news today.</b> Be extra careful with short-term trades and 0DTE options around these times.</p>"));
@@ -253,8 +312,8 @@ public final class HtmlView {
             if (!e.actual.isEmpty()) nums.append(I18n.tr("<b>Actual ")).append(esc(e.actual)).append("</b>");
             if (nums.length() > 0) b.append(I18n.tr("<br><span style='font-size:10.5pt'>")).append(nums).append(I18n.tr("</span>"));
             String[] src = EconomicCalendar.officialSource(e);
-            b.append(I18n.tr("<br><span style='font-size:10pt'>")).append(tr("Source:")).append(I18n.tr(" <a href='")).append(esc(src[1])).append("'>").append(esc(src[0])).append("</a>")
-             .append(I18n.tr(" &middot; <a href='")).append(esc(LocalNews.searchLink(e.title + " " + EconomicCalendar.region(e.country)))).append("'>").append(tr("News about it"))
+            b.append(I18n.tr("<br><span style='font-size:10pt'>")).append(tr("Source:")).append(I18n.tr(" <a href='")).append(safeUrl(src[1])).append("'>").append(esc(src[0])).append("</a>")
+             .append(I18n.tr(" &middot; <a href='")).append(safeUrl(LocalNews.searchLink(e.title + " " + EconomicCalendar.region(e.country)))).append("'>").append(tr("News about it"))
              .append(I18n.tr("</a></span>"));
             b.append(I18n.tr("</td></tr>"));
         }
@@ -287,7 +346,7 @@ public final class HtmlView {
                 for (WorldMarkets.Market x : a.markets) if (x.symbol.equals(e.market)) m = x;
                 b.append("<h2>").append(esc(WorldStocks.marketName(e.market))).append("</h2>");
                 if (m != null) b.append(I18n.tr("<p class=muted style='font-size:10.5pt'>Index ")).append(WorldMarkets.price(m.price)).append(I18n.tr(" &nbsp;"))
-                        .append(pct(m.changePct)).append(I18n.tr(" today &middot; ")).append(m.isOpenNow() ? I18n.tr("<b class=good>open now</b>") : I18n.tr("closed now")).append("</p>");
+                        .append(pct(m.changePct)).append(I18n.tr(" today &middot; ")).append(m.isOpenNow() ? "<b class=good>" + esc(m.statusText()) + "</b>" : esc(m.statusText())).append("</p>");
                 b.append(I18n.tr("<div>"));
                 market = e.market;
                 open = true;
@@ -448,13 +507,13 @@ public final class HtmlView {
         else {
             b.append(I18n.tr("<div class=card><table class=grid>"));
             for (LocalNews.Item n : a.news)
-                b.append(I18n.tr("<tr><td><a href='")).append(esc(n.link)).append("'><b>").append(esc(n.title)).append(I18n.tr("</b></a><br><span class=muted style='font-size:10pt'>"))
+                b.append(I18n.tr("<tr><td><a href='")).append(safeUrl(n.link)).append("'><b>").append(esc(n.title)).append(I18n.tr("</b></a><br><span class=muted style='font-size:10pt'>"))
                  .append(esc(n.source)).append(n.date.isEmpty() ? "" : I18n.tr(" &middot; ") + esc(n.date)).append(I18n.tr("</span></td></tr>"));
             b.append(I18n.tr("</table></div>"));
         }
         b.append("<h2>").append(tr("Trusted sources")).append(I18n.tr("</h2><div class=card>"));
         for (String[] src : LocalNews.trustedSources(I18n.lang()))
-            b.append(I18n.tr("<span class=pill><a href='")).append(esc(src[1])).append("'>").append(esc(src[0])).append(I18n.tr("</a></span> "));
+            b.append(I18n.tr("<span class=pill><a href='")).append(safeUrl(src[1])).append("'>").append(esc(src[0])).append(I18n.tr("</a></span> "));
         b.append(I18n.tr("</div>"));
         return page(k, b.toString());
     }
@@ -650,11 +709,11 @@ public final class HtmlView {
         if (!s.localNews.isEmpty()) {
             b.append("<h2>").append(tr("News in your language")).append(I18n.tr("</h2><ul>"));
             for (LocalNews.Item n : s.localNews)
-                b.append(I18n.tr("<li><a href='")).append(esc(n.link)).append("'>").append(esc(n.title)).append(I18n.tr("</a> <span class=muted style='font-size:10pt'>"))
+                b.append(I18n.tr("<li><a href='")).append(safeUrl(n.link)).append("'>").append(esc(n.title)).append(I18n.tr("</a> <span class=muted style='font-size:10pt'>"))
                  .append(esc(n.source)).append(I18n.tr("</span></li>"));
             b.append(I18n.tr("</ul>"));
         }
-        b.append(I18n.tr("<p><a href='")).append(esc(LocalNews.searchLink(s.name == null ? s.ticker : s.name))).append("'>").append(tr("Search the news about this company"))
+        b.append(I18n.tr("<p><a href='")).append(safeUrl(LocalNews.searchLink(s.name == null ? s.ticker : s.name))).append("'>").append(tr("Search the news about this company"))
          .append(I18n.tr(" &rarr;</a></p>"));
         if (!s.newsHeadlines.isEmpty()) {
             b.append(I18n.tr("<h2>In the news</h2><ul>"));
@@ -717,7 +776,7 @@ public final class HtmlView {
             b.append(I18n.tr("<tr><td><b>")).append(esc(tr(name))).append(I18n.tr("</b></td><td class=")).append(ok ? "good" : "warn").append(">")
              .append(esc(I18n.trParts(v)));
             String[] fix = ok ? null : fixLink(name);
-            if (fix != null) b.append(I18n.tr("<br><a href='")).append(esc(fix[1])).append("'>&#128279; ").append(esc(tr(fix[0]))).append("</a>");
+            if (fix != null) b.append(I18n.tr("<br><a href='")).append(safeUrl(fix[1])).append("'>&#128279; ").append(esc(tr(fix[0]))).append("</a>");
             b.append(I18n.tr("</td></tr>"));
         });
         b.append(I18n.tr("</table></div>"));
@@ -773,7 +832,20 @@ public final class HtmlView {
 
     private static String trf(String f, Object... a) { return I18n.trf(f, a); }
 
+    /** Makes outside text safe to put in a page (also inside a quoted attribute). */
     static String esc(String s) {
-        return s == null ? "" : s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;");
+        return s == null ? "" : s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("'", "&#39;").replace("\"", "&quot;");
+    }
+
+    /**
+     * A link from the internet (news feed, calendar...) for an href: only real web addresses (http/https) are allowed,
+     * so a booby-trapped feed can't trigger StockBuddy's own actions (sb://...) or open files or other apps.
+     */
+    static String safeUrl(String url) {
+        if (url == null) return "#";
+        String u = url.trim();
+        String low = u.toLowerCase(java.util.Locale.ROOT);
+        if (!(low.startsWith("https://") || low.startsWith("http://")) || u.length() > 2000 || u.matches(".*[\\s<>\"'`].*")) return "#";
+        return esc(u);
     }
 }

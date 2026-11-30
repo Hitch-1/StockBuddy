@@ -134,7 +134,7 @@ public class MainActivity extends Activity implements Droid.Listener {
             ideaTab = saved.getInt("ideaTab", 0);
             lookupTicker = saved.getString("lookup");
         }
-        if (getIntent() != null && getIntent().getStringExtra("page") != null) page = getIntent().getStringExtra("page");
+        if (getIntent() != null && validPage(getIntent().getStringExtra("page"))) page = getIntent().getStringExtra("page");
         build();
         Droid.listener = this;
         if (Droid.plan == null && !Droid.loading) Droid.refresh(this, null);
@@ -150,7 +150,7 @@ public class MainActivity extends Activity implements Droid.Listener {
     @Override
     protected void onNewIntent(Intent intent) {
         super.onNewIntent(intent);
-        if (intent != null && intent.getStringExtra("page") != null) show(intent.getStringExtra("page"));
+        if (intent != null && validPage(intent.getStringExtra("page"))) show(intent.getStringExtra("page"));
     }
 
     @Override
@@ -405,6 +405,25 @@ public class MainActivity extends Activity implements Droid.Listener {
     }
 
     // ================================================================= pages
+    /** Files you import may be at most 20 MB (a huge file could make the phone run out of memory). */
+    static InputStream limited(InputStream in) {
+        return new java.io.FilterInputStream(in) {
+            long total;
+            private void count(long n) throws java.io.IOException {
+                if (n > 0 && (total += n) > 20L * 1024 * 1024) throw new java.io.IOException(I18n.tr("This file is too big (more than 20 MB)."));
+            }
+            @Override public int read() throws java.io.IOException { int b = super.read(); if (b >= 0) count(1); return b; }
+            @Override public int read(byte[] b, int off, int len) throws java.io.IOException { int n = super.read(b, off, len); count(n); return n; }
+        };
+    }
+
+    /** Only our own page names are accepted from outside (notifications, the widget - or any other app). */
+    private static boolean validPage(String p) {
+        if (p == null) return false;
+        for (String[] pg : PAGES) if (pg[0].equals(p)) return true;
+        return false;
+    }
+
     private void show(String p) {
         page = p;
         if (!p.equals("lookup")) lookedUp = null;
@@ -644,7 +663,7 @@ public class MainActivity extends Activity implements Droid.Listener {
             saveWatchlist(w);
         } else if (url.startsWith("sb://reset")) {
             saveWatchlist(new ArrayList<>(Analyzer.DEFAULT_WATCHLIST));
-        } else if (url.startsWith("http")) {
+        } else if (url.startsWith("https://") || url.startsWith("http://")) {
             try { startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url))); } catch (Exception ignored) {}
         }
     }
@@ -1205,7 +1224,7 @@ public class MainActivity extends Activity implements Droid.Listener {
             return;
         }
         String target = req == PICK_ROVER ? "stockrover.csv" : "wallstreetzen.csv";
-        try (InputStream in = getContentResolver().openInputStream(data.getData())) {
+        try (InputStream in = limited(getContentResolver().openInputStream(data.getData()))) {
             Path dest = AppPaths.data(target);
             Files.createDirectories(dest.getParent());
             Files.copy(in, dest, StandardCopyOption.REPLACE_EXISTING);
@@ -1220,7 +1239,7 @@ public class MainActivity extends Activity implements Droid.Listener {
     }
 
     private void importAnyCsv(Uri uri) {
-        try (InputStream in = getContentResolver().openInputStream(uri)) {
+        try (InputStream in = limited(getContentResolver().openInputStream(uri))) {
             Path tmp = AppPaths.data("incoming.csv");
             Files.createDirectories(tmp.getParent());
             Files.copy(in, tmp, StandardCopyOption.REPLACE_EXISTING);
@@ -1238,7 +1257,7 @@ public class MainActivity extends Activity implements Droid.Listener {
     private void importRedditCsv(Uri uri) {
         Path dest = stockbuddy.RedditSource.manualFile();
         Path backup = dest.resolveSibling("reddit.backup.csv");
-        try (InputStream in = getContentResolver().openInputStream(uri)) {
+        try (InputStream in = limited(getContentResolver().openInputStream(uri))) {
             Files.createDirectories(dest.getParent());
             if (Files.exists(dest)) Files.copy(dest, backup, StandardCopyOption.REPLACE_EXISTING);
             Files.copy(in, dest, StandardCopyOption.REPLACE_EXISTING);

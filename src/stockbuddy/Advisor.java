@@ -149,15 +149,23 @@ public final class Advisor {
         Idea i = new Idea(Kind.ZERO_DTE, a.stocks.get(t));
         String nice = t.equals("SPY") ? I18n.tr("SPY (tracks the S&P 500)") : I18n.tr("QQQ (tracks the Nasdaq 100)");
         ZonedDateTime ny = ZonedDateTime.now(ZoneId.of("America/New_York"));
-        boolean weekday = ny.getDayOfWeek().getValue() <= 5;
         LocalTime now = ny.toLocalTime();
-        boolean open = a.demo || (weekday && !now.isBefore(LocalTime.of(9, 30)) && now.isBefore(LocalTime.of(16, 0)));
+        MarketHolidays.Day holiday = MarketHolidays.on("^GSPC", ny.toLocalDate());
+        boolean tradingDay = MarketHolidays.isTradingDay("^GSPC", ny.toLocalDate());
+        LocalTime close = holiday != null && holiday.earlyClose != null ? holiday.earlyClose : LocalTime.of(16, 0);
+        boolean open = a.demo || (tradingDay && !now.isBefore(LocalTime.of(9, 30)) && now.isBefore(close));
         List<List<Double>> d = a.intraday.get(t);
         i.risk = I18n.tr("0DTE options can go to ZERO within minutes. Most beginners lose money with them. Practise with tiny amounts or paper trading first.");
         if (!open || d == null) {
             i.headline = nice + I18n.tr(": no 0DTE idea right now");
             i.title = nice; i.action = I18n.tr("No 0DTE idea right now"); i.tone = 0;
-            i.why.add(!open ? I18n.tr("The US market is closed (it's open 9:30am-4:00pm New York time, Monday-Friday; it's ")
+            if (!open && holiday != null && holiday.closedAllDay())
+                i.why.add(I18n.trf("The US market is closed today for a holiday (%s). It opens again on %s.", holiday.label(),
+                        MarketHolidays.nextTradingDay("^GSPC", ny.toLocalDate()).format(java.time.format.DateTimeFormatter.ofPattern("EEEE d MMMM", I18n.locale()))));
+            else if (!open && holiday != null)
+                i.why.add(I18n.trf("Today the US market closes early, at %s New York time (%s).", close.toString(), holiday.label()));
+            else
+                i.why.add(!open ? I18n.tr("The US market is closed (it's open 9:30am-4:00pm New York time, Monday-Friday; it's ")
                     + now.withSecond(0).withNano(0) + I18n.tr(" there now).") : I18n.tr("Today's minute-by-minute prices couldn't be downloaded."));
             i.howTo.add(I18n.tr("Run the program again during market hours. The first 30 minutes are very jumpy, so most people wait until about 10:00am."));
             return i;
@@ -170,7 +178,7 @@ public final class Advisor {
         double slope = 100 * (last - c.get(Math.max(0, c.size() - 7))) / last;  // last ~30 minutes, in %
         double move = 100 * (last - first) / first;
 
-        int minutesLeft = a.demo ? 180 : (int) ChronoUnit.MINUTES.between(now, LocalTime.of(16, 0));
+        int minutesLeft = a.demo ? 180 : (int) ChronoUnit.MINUTES.between(now, close);
         boolean bull = last > vwap && slope > 0.05 && move > 0.2;
         boolean bear = last < vwap && slope < -0.05 && move < -0.2;
         i.why.add(String.format(I18n.tr("%s is %+.2f%% since the open and %+.2f%% in the last 30 minutes."), t, move, slope));
@@ -193,7 +201,11 @@ public final class Advisor {
         i.why.add(call ? I18n.tr("Price is rising steadily and staying above VWAP: buyers are in control right now.")
                 : I18n.tr("Price is falling steadily and staying below VWAP: sellers are in control right now."));
         i.howTo.add(String.format(I18n.tr("Estimated cost: about $%.2f per share (~$%.0f per contract). %d minutes of trading left."), prem, prem * 100, minutesLeft));
-        i.howTo.add(I18n.tr("Decide your exit BEFORE buying: e.g. sell at +30% profit or -30% loss, and always close before 3:45pm."));
+        if (close.equals(LocalTime.of(16, 0)))
+            i.howTo.add(I18n.tr("Decide your exit BEFORE buying: e.g. sell at +30% profit or -30% loss, and always close before 3:45pm."));
+        else
+            i.howTo.add(I18n.trf("Decide your exit BEFORE buying: e.g. sell at +30%% profit or -30%% loss. Today the market closes early, so close your trade before %s.",
+                    close.minusMinutes(15).toString()));
         i.howTo.add(String.format(I18n.tr("If %s crosses back %s VWAP ($%.2f), the idea is wrong - get out."), t, call ? I18n.tr("below") : I18n.tr("above"), vwap));
         if (minutesLeft < 60) i.howTo.add(I18n.tr("Less than 1 hour left: prices move extremely fast now. Even more caution needed."));
         return i;

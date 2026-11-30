@@ -117,7 +117,7 @@ public final class Main {
         System.out.println();
         System.out.printf("  %-38s %-10s %-9s %-9s %s%n", "Market", "Status", "Today", "Last mo.", "Local time");
         for (WorldMarkets.Market m : analyzer.markets) {
-            String st = m.isOpenNow() ? Ui.GREEN + "OPEN  " + Ui.RESET : Ui.DIM + "closed" + Ui.RESET;
+            String st = m.isOpenNow() ? Ui.GREEN + m.statusText() + Ui.RESET : Ui.DIM + m.statusText() + Ui.RESET;
             System.out.printf("  %-38s %s     %s   %s   %s%n", m.name, st, Ui.colorPct(m.changePct), Ui.colorPct(m.monthPct), m.localTime());
         }
         System.out.println();

@@ -26,6 +26,10 @@ public final class Settings {
         try {
             Files.createDirectories(FILE.getParent());
             try (Writer w = Files.newBufferedWriter(FILE)) { P.store(w, "StockBuddy settings"); }
+            // This file holds your API keys: on Mac/Linux, only your own user account may read it
+            try {
+                Files.setPosixFilePermissions(FILE, java.nio.file.attribute.PosixFilePermissions.fromString("rw-------"));
+            } catch (Exception notPosix) { /* Windows and phones keep it in a private folder already */ }
         } catch (Exception ignored) {}
     }
 }

@@ -22,6 +22,7 @@ import stockbuddy.Settings;
 /** The StockBuddy home-screen widget: world markets, top buys, stocks to be careful with, and the 0DTE lean. */
 public class StockWidget extends AppWidgetProvider {
     static final String ACTION_REFRESH = "com.stockbuddy.app.WIDGET_REFRESH";
+    private static long lastRefreshTap;
     private static final int FLAG_IMMUTABLE = 0x04000000; // PendingIntent.FLAG_IMMUTABLE (needed on Android 12+)
     private static final Map<String, String> SHORT = new HashMap<>();
     static {
@@ -39,6 +40,10 @@ public class StockWidget extends AppWidgetProvider {
     public void onReceive(Context ctx, Intent intent) {
         Droid.init(ctx);
         if (ACTION_REFRESH.equals(intent.getAction())) {
+            // Other apps can send this too: refresh at most once a minute so nobody can make the phone download non-stop
+            long now = System.currentTimeMillis();
+            if (now - lastRefreshTap < 60_000L) return;
+            lastRefreshTap = now;
             render(ctx, true);
             Droid.scheduleRefresh(ctx);
             return;

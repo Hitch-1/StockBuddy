@@ -19,10 +19,59 @@ public final class WorldMarkets {
 
         public boolean isOpenNow() {
             ZonedDateTime now = ZonedDateTime.now(ZoneId.of(zone));
-            DayOfWeek d = now.getDayOfWeek();
-            if (d == DayOfWeek.SATURDAY || d == DayOfWeek.SUNDAY) return false;
+            LocalDate day = now.toLocalDate();
+            if (!MarketHolidays.isTradingDay(symbol, day)) return false;
             LocalTime t = now.toLocalTime();
-            return !t.isBefore(open) && t.isBefore(close);
+            if (t.isBefore(open) || !t.isBefore(closeOn(day))) return false;
+            LocalTime[] lunch = lunchBreak();
+            return lunch == null || t.isBefore(lunch[0]) || !t.isBefore(lunch[1]);
+        }
+
+        /** Closing time on this date (earlier on half days like Christmas Eve). */
+        public LocalTime closeOn(LocalDate day) {
+            MarketHolidays.Day h = MarketHolidays.on(symbol, day);
+            return h != null && h.earlyClose != null && h.earlyClose.isBefore(close) ? h.earlyClose : close;
+        }
+
+        /** Asian markets pause at lunchtime: {start, end}, or null. */
+        public LocalTime[] lunchBreak() {
+            switch (symbol) {
+                case "^N225": return new LocalTime[]{LocalTime.of(11, 30), LocalTime.of(12, 30)};
+                case "000001.SS": return new LocalTime[]{LocalTime.of(11, 30), LocalTime.of(13, 0)};
+                case "^HSI": return new LocalTime[]{LocalTime.of(12, 0), LocalTime.of(13, 0)};
+                default: return null;
+            }
+        }
+
+        /** The holiday today (local date of the market), or null. */
+        public MarketHolidays.Day holidayToday() {
+            return MarketHolidays.on(symbol, ZonedDateTime.now(ZoneId.of(zone)).toLocalDate());
+        }
+
+        /**
+         * A short, translated status: "OPEN", "closed", "Lunch break", "Holiday: Christmas", "Closes early at 13:00"...
+         */
+        public String statusText() {
+            ZonedDateTime now = ZonedDateTime.now(ZoneId.of(zone));
+            LocalDate day = now.toLocalDate();
+            LocalTime t = now.toLocalTime();
+            MarketHolidays.Day h = MarketHolidays.on(symbol, day);
+            if (h != null && h.closedAllDay() && !MarketHolidays.weekend(day))
+                return I18n.tr("Holiday: ") + h.label() + (h.estimated ? "*" : "");
+            if (MarketHolidays.weekend(day)) return I18n.tr("closed");
+            if (isOpenNow()) {
+                if (h != null && h.earlyClose != null) return I18n.tr("OPEN") + " - " + I18n.trf("closes early at %s", h.earlyClose.toString());
+                return I18n.tr("OPEN");
+            }
+            LocalTime[] lunch = lunchBreak();
+            if (lunch != null && !t.isBefore(lunch[0]) && t.isBefore(lunch[1])) return I18n.tr("Lunch break");
+            return I18n.tr("closed");
+        }
+
+        /** The next day this market is closed for a holiday (within 60 days), or null. */
+        public MarketHolidays.Day nextHoliday() {
+            List<MarketHolidays.Day> l = MarketHolidays.upcoming(symbol, ZonedDateTime.now(ZoneId.of(zone)).toLocalDate().plusDays(1), 60);
+            return l.isEmpty() ? null : l.get(0);
         }
 
         public String localTime() {

@@ -15,7 +15,8 @@ public final class Options {
         LocalDate d = today.withDayOfMonth(1);
         while (true) {
             LocalDate third = d.with(TemporalAdjusters.dayOfWeekInMonth(3, DayOfWeek.FRIDAY));
-            if (!third.isBefore(today.plusDays(minDays))) return third;
+            // When the 3rd Friday is a market holiday (e.g. Good Friday), options expire the trading day before
+            if (!third.isBefore(today.plusDays(minDays))) return MarketHolidays.tradingDayOnOrBefore("^GSPC", third);
             d = d.plusMonths(1);
         }
     }

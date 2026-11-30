@@ -78,7 +78,7 @@ public final class ReportWriter {
 
         h.append("<h2>World markets</h2><p>").append(esc(WorldMarkets.mood(a.markets))).append("</p><div class=wrap><table><tr><th>Market</th><th>Status</th><th>Today</th><th>Last month</th></tr>");
         for (WorldMarkets.Market m : a.markets)
-            h.append("<tr><td>").append(esc(m.name)).append("</td><td>").append(m.isOpenNow() ? "Open" : "Closed").append("</td><td>")
+            h.append("<tr><td>").append(esc(m.name)).append("</td><td>").append(m.statusText()).append("</td><td>")
              .append(pct(m.changePct)).append("</td><td>").append(pct(m.monthPct)).append("</td></tr>");
         h.append("</table></div>");
 
@@ -111,7 +111,7 @@ public final class ReportWriter {
         StringBuilder b = new StringBuilder("\uFEFF");   // lets Excel read accents correctly
         b.append("type,section,rank,ticker,name,price,currency,change_pct_today,verdict,score,confidence,action,why\n");
         for (WorldMarkets.Market m : a.markets)
-            row(b, "market", m.country, "", m.symbol, m.name, m.price, "", m.changePct, m.isOpenNow() ? "open" : "closed", "", "", "", "");
+            row(b, "market", m.country, "", m.symbol, m.name, m.price, "", m.changePct, m.statusText(), "", "", "", "");
         List<List<Advisor.Idea>> lists = HtmlView.ideaLists(p);
         for (int s = 0; s < lists.size(); s++) {
             int n = 1;
@@ -137,6 +137,8 @@ public final class ReportWriter {
         for (int i = 0; i < cells.length; i++) {
             if (i > 0) b.append(',');
             String c = cells[i] == null ? "" : cells[i];
+            // Text that starts like a formula (=, +, -, @) could run in Excel: put a ' in front (numbers are left alone)
+            if (!c.isEmpty() && "=+-@\t\r".indexOf(c.charAt(0)) >= 0 && !c.matches("[-+]?[0-9.,]+%?")) c = "'" + c;
             if (c.contains(",") || c.contains("\"") || c.contains("\n")) c = "\"" + c.replace("\"", "\"\"") + "\"";
             b.append(c);
         }
@@ -230,7 +232,7 @@ public final class ReportWriter {
         List<String[]> rows = new ArrayList<>();
         rows.add(new String[]{"Market", "Index price", "Today", "Last month", "Status"});
         for (WorldMarkets.Market m : a.markets)
-            rows.add(new String[]{m.name, WorldMarkets.price(m.price), pctText(m.changePct), pctText(m.monthPct), m.isOpenNow() ? "Open" : "Closed"});
+            rows.add(new String[]{m.name, WorldMarkets.price(m.price), pctText(m.changePct), pctText(m.monthPct), m.statusText()});
         table(d, rows);
 
         List<List<Advisor.Idea>> lists = HtmlView.ideaLists(p);

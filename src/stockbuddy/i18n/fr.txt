@@ -3222,3 +3222,330 @@
 = No volume data
 > Pas de données de volume
 
+= Holiday: 
+> Férié : 
+
+= weekend
+> week-end
+
+= closes early at %s
+> ferme plus tôt, à %s
+
+= Lunch break
+> Pause déjeuner
+
+= Next closed:
+> Prochaine fermeture :
+
+= Closes early (%s):
+> Ferme plus tôt (%s) :
+
+= Stock market holidays
+> Jours fériés des Bourses
+
+= No market holidays in the next %d days.
+> Aucun jour férié boursier dans les %d prochains jours.
+
+= * = date not confirmed yet by the exchange. Holidays come from each exchange's calendar - check with your broker before trading around them.
+> * = date pas encore confirmée par la Bourse. Les jours fériés viennent du calendrier de chaque Bourse - vérifiez auprès de votre courtier avant de trader autour de ces dates.
+
+= Economic news
+> Annonces économiques
+
+= See market holidays
+> Voir les jours fériés
+
+= %s is closed today for a holiday (%s). Prices are from the last trading day; it opens again on %s.
+> %s est fermé aujourd'hui pour un jour férié (%s). Les prix sont ceux de la dernière séance ; réouverture le %s.
+
+= %s closes early today, at %s local time (%s).
+> %s ferme plus tôt aujourd'hui, à %s heure locale (%s).
+
+= The US market is closed today for a holiday (%s). It opens again on %s.
+> La Bourse américaine est fermée aujourd'hui pour un jour férié (%s). Réouverture le %s.
+
+= Today the US market closes early, at %s New York time (%s).
+> Aujourd'hui la Bourse américaine ferme plus tôt, à %s heure de New York (%s).
+
+= Decide your exit BEFORE buying: e.g. sell at +30%% profit or -30%% loss. Today the market closes early, so close your trade before %s.
+> Décidez votre sortie AVANT d'acheter : par ex. vendre à +30%% de gain ou -30%% de perte. Aujourd'hui la Bourse ferme plus tôt : clôturez avant %s.
+
+=  (substitute)
+>  (reporté)
+
+= All Souls' Day
+> Jour des Morts
+
+= Anzac Day
+> Anzac Day
+
+= Australia Day
+> Fête nationale australienne
+
+= Autumnal Equinox Day
+> Équinoxe d'automne
+
+= Bakri Id
+> Aïd al-Adha
+
+= Black Consciousness Day
+> Journée de la conscience noire
+
+= Boxing Day
+> Lendemain de Noël
+
+= Buddha's Birthday
+> Anniversaire de Bouddha
+
+= Canada Day
+> Fête du Canada
+
+= Carnival
+> Carnaval
+
+= Children's Day
+> Journée des enfants
+
+= Ching Ming Festival
+> Fête de Qingming
+
+= Christmas
+> Noël
+
+= Christmas Eve
+> Veille de Noël
+
+= Chung Yeung Festival
+> Fête de Chung Yeung
+
+= Chuseok
+> Chuseok
+
+= Civic Holiday
+> Congé civique
+
+= Coming of Age Day
+> Jour de la majorité
+
+= Constitution Day
+> Jour de la Constitution
+
+= Corpus Christi
+> Fête-Dieu
+
+= Culture Day
+> Jour de la culture
+
+= Day after Chung Yeung Festival
+> Lendemain de Chung Yeung
+
+= Day after Mid-Autumn Festival
+> Lendemain de la fête de la mi-automne
+
+= Day after Thanksgiving
+> Lendemain de Thanksgiving
+
+= Day before Independence Day
+> Veille de la fête de l'Indépendance
+
+= Diwali
+> Diwali
+
+= Diwali Balipratipada
+> Diwali Balipratipada
+
+= Dr. Ambedkar Jayanti
+> Ambedkar Jayanti
+
+= Dragon Boat Festival
+> Fête des bateaux-dragons
+
+= Dussehra
+> Dussehra
+
+= Early May bank holiday
+> Jour férié de début mai
+
+= Easter Monday
+> Lundi de Pâques
+
+= Emperor's Birthday
+> Anniversaire de l'Empereur
+
+= Family Day
+> Jour de la famille
+
+= First weekday after Christmas
+> Premier jour ouvré après Noël
+
+= Gandhi Jayanti
+> Gandhi Jayanti
+
+= Ganesh Chaturthi
+> Ganesh Chaturthi
+
+= Good Friday
+> Vendredi saint
+
+= Greenery Day
+> Jour de la verdure
+
+= Guru Nanak Jayanti
+> Guru Nanak Jayanti
+
+= HKSAR Establishment Day
+> Fête de la RAS de Hong Kong
+
+= Hangul Day
+> Jour du hangeul
+
+= Holi
+> Holi
+
+= Independence Day
+> Fête de l'Indépendance
+
+= Independence Movement Day
+> Jour du mouvement d'indépendance
+
+= Juneteenth
+> Juneteenth
+
+= King's Birthday
+> Anniversaire du Roi
+
+= Labor Day
+> Fête du Travail
+
+= Labor Thanksgiving Day
+> Fête du travail (Japon)
+
+= Labour Day
+> Fête du Travail
+
+= Liberation Day
+> Jour de la Libération
+
+= Local elections
+> Élections locales
+
+= Lunar New Year
+> Nouvel An lunaire
+
+= Lunar New Year's Eve
+> Veille du Nouvel An lunaire
+
+= Maharashtra Day
+> Fête du Maharashtra
+
+= Marine Day
+> Jour de la mer
+
+= Martin Luther King Jr. Day
+> Journée Martin Luther King
+
+= Memorial Day
+> Memorial Day
+
+= Mid-Autumn Festival
+> Fête de la mi-automne
+
+= Mountain Day
+> Jour de la montagne
+
+= Muharram
+> Mouharram
+
+= National Day
+> Fête nationale
+
+= National Foundation Day
+> Jour de la fondation nationale
+
+= National holiday
+> Jour férié national
+
+= New Year holidays
+> Congés du Nouvel An
+
+= New Year's Day
+> Jour de l'An
+
+= New Year's Eve
+> Saint-Sylvestre
+
+= Our Lady of Aparecida
+> Notre-Dame d'Aparecida
+
+= Peace Memorial Day
+> Journée commémorative de la paix
+
+= Presidents' Day
+> Presidents' Day
+
+= Qingming Festival
+> Fête de Qingming
+
+= Republic Day
+> Fête de la République
+
+= Respect for the Aged Day
+> Jour du respect des aînés
+
+= Seollal
+> Seollal
+
+= Showa Day
+> Jour de Showa
+
+= Shri Mahavir Jayanti
+> Mahavir Jayanti
+
+= Shri Ram Navami
+> Ram Navami
+
+= Sports Day
+> Jour du sport
+
+= Spring Festival
+> Fête du Printemps
+
+= Spring bank holiday
+> Jour férié de printemps
+
+= Summer bank holiday
+> Jour férié d'été
+
+= Taiwan Restoration Day
+> Jour de la rétrocession de Taïwan
+
+= Teachers' Day
+> Fête des enseignants
+
+= Thanksgiving
+> Thanksgiving
+
+= Tiradentes Day
+> Jour de Tiradentes
+
+= Tomb Sweeping Day
+> Fête des tombes
+
+= Tuen Ng Festival
+> Fête de Tuen Ng
+
+= Vernal Equinox Day
+> Équinoxe de printemps
+
+= Victoria Day
+> Fête de la Reine
+
+= Year-end market holiday
+> Fermeture de fin d'année
+
+= This file is too big (more than 20 MB).
+> Ce fichier est trop gros (plus de 20 Mo).
+
+= Next closed
+> Prochaine fermeture
+

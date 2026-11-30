@@ -143,7 +143,7 @@ public final class EconomicCalendar {
                 if (t.contains("retail sales")) return new String[]{"US Census Bureau", "https://www.census.gov/retail/"};
                 if (t.contains("ism")) return new String[]{"Institute for Supply Management", "https://www.ismworld.org/supply-management-news-and-reports/reports/ism-report-on-business/"};
                 if (t.contains("crude oil") || t.contains("natural gas")) return new String[]{"US Energy Information Administration", "https://www.eia.gov/petroleum/supply/weekly/"};
-                if (t.contains("consumer sentiment")) return new String[]{"University of Michigan", "http://www.sca.isr.umich.edu/"};
+                if (t.contains("consumer sentiment")) return new String[]{"University of Michigan", "https://www.sca.isr.umich.edu/"};
                 if (t.contains("consumer confidence")) return new String[]{"The Conference Board", "https://www.conference-board.org/topics/consumer-confidence"};
                 return new String[]{"US government release calendar", "https://www.bls.gov/schedule/news_release/"};
             case "EUR":
@@ -162,7 +162,7 @@ public final class EconomicCalendar {
                 if (bank || t.contains("boj") || t.contains("tankan")) return new String[]{"Bank of Japan", "https://www.boj.or.jp/en/"};
                 return new String[]{"Statistics Bureau of Japan", "https://www.stat.go.jp/english/"};
             case "CNY":
-                if (bank || t.contains("pboc") || t.contains("lpr")) return new String[]{"People's Bank of China", "http://www.pbc.gov.cn/en/"};
+                if (bank || t.contains("pboc") || t.contains("lpr")) return new String[]{"People's Bank of China", "https://www.pbc.gov.cn/en/"};
                 return new String[]{"National Bureau of Statistics of China", "https://www.stats.gov.cn/english/"};
             case "AUD":
                 if (bank || t.contains("rba")) return new String[]{"Reserve Bank of Australia", "https://www.rba.gov.au/"};

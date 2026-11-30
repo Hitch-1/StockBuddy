@@ -20,7 +20,7 @@ fi
 CORE="Json Http Log Ui Stock Signal Technicals PriceSource StockAnalysisSource WallStreetZenSource StockRoverSource Csv
       RedditSource WorldMarkets Scorer Options Analyzer Advisor DemoData Glossary HtmlView Settings AppPaths Palette
       KeyStats FinnhubSource ChartOptions EconomicCalendar WsbSentiment SecEdgar AlphaVantage CustomCsv WorldStocks TrackRecord
-      Alerts PaperPortfolio ReportWriter I18n LocalNews CheckedHistory"
+      Alerts PaperPortfolio ReportWriter I18n LocalNews CheckedHistory MarketHolidays"
 FILES=()
 for c in $CORE; do FILES+=("$ROOT/src/stockbuddy/$c.java"); done
 while IFS= read -r f; do FILES+=("$f"); done < <(find "$A/src" -name '*.java')

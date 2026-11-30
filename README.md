@@ -20,13 +20,21 @@ For every idea it explains **why**, **how to do it**, and **how risky it is**.
 
 ## Download
 
-- **Android (8.0 or newer):** [**StockBuddy.apk**](https://github.com/Hitch-1/StockBuddy/raw/main/downloads/StockBuddy.apk), version 1.5.
+- **Android (8.0 or newer):** [**StockBuddy.apk**](https://github.com/Hitch-1/StockBuddy/raw/main/downloads/StockBuddy.apk), version 1.6.
   Open the link on your phone, tap the downloaded file, and allow "Install unknown apps" when asked.
   The step-by-step guide is in [`packaging/android/How to install on Android.txt`](packaging/android/How%20to%20install%20on%20Android.txt).
-  SHA-256: `2c74d3d4f781080b1e9645e47725ca0458b68e6c052aad40151302cd42afa8b8`
+  SHA-256: `8109421d41a5b55fe434ce4ac7390faf26567c527a2cb137a91a638aafc3d082`
 - **Windows / Linux:** download the latest `StockBuddy-x.y.zip` from the [Releases page](https://github.com/Hitch-1/StockBuddy/releases), or build it yourself with `packaging/make-release.sh`.
 
 Your own files (watchlist, imported CSVs, settings, keys, alerts, paper portfolio, track record) are kept on your device in the `data` folder and are never uploaded here. The `data/*.sample.csv` files show the formats StockBuddy understands.
+
+## Security and privacy
+
+- Your files, settings and API keys stay on your device. Nothing is uploaded to GitHub or to StockBuddy servers (there are none).
+- On Mac and Linux the settings file holding your keys can only be read by your own user account. On Android the app's data is private and is not copied into cloud backups.
+- Links from news feeds and calendars can only open normal web pages; they can't trigger actions inside the app.
+- API keys are hidden in any error message, and reports saved as CSV are protected against "formula injection" when opened in Excel.
+- Found a problem? See [SECURITY.md](SECURITY.md).
 
 ## 1. Install Java (one time only)
 
@@ -42,9 +50,9 @@ A window opens with a menu on the left:
 | Page | What it shows |
 |---|---|
 | **Today's Ideas** | Tabs for **Best Buys**, **Sells & Shorts**, **Best Calls**, **Best Puts** and **0DTE**. Each idea shows the company name, with the recommended action underneath. It says *why*, *how to do it*, and *how risky it is*. Sells that are also short candidates are marked **SHORT**. Use **Market: ...** to show ideas for just one of the 16 markets (S&P 500, Nasdaq, Dow, Canada, Brazil, UK, Germany, France, Eurozone, Japan, China, Hong Kong, India, Korea, Taiwan, Australia) |
-| **World Markets** | **Double-click a market** (tap it on Android) to see all its stocks. The 16 biggest stock markets with their **index price**, updated every minute (some exchanges are a few minutes delayed). Also whether each is open right now, and how it's doing today and over the last month |
+| **World Markets** | **Double-click a market** (tap it on Android) to see all its stocks. Knows each market's **holidays, early closes and lunch breaks**, and shows the next day it's closed. The 16 biggest stock markets with their **index price**, updated every minute (some exchanges are a few minutes delayed). Also whether each is open right now, and how it's doing today and over the last month |
 | **World Stocks** | The biggest companies of every big market (choose the **top 3, 5, 10 or 20** of each). This covers the US and the other 13 markets (Canada, Brazil, UK, Germany, France, Eurozone, Japan, China, Hong Kong, India, Korea, Taiwan, Australia), today's verdict, and **where you can buy them**: a US listing (easiest), the home exchange (needs an international broker), or a whole-country ETF. Turn this off with **Data Sources → Include world stocks** to refresh faster |
-| **Economic Calendar** | This week's big economic news (inflation, jobs reports, interest-rate decisions...) from the ForexFactory calendar, with what each event means. Each event links to its **official source** (BLS, the Fed, BEA, ECB, Bank of England, Bank of Japan...) and to **news about it**. On days with big US news, the ideas and 0DTE show a warning |
+| **Economic Calendar** | **Stock market holidays** in the 16 markets for the next 5 weeks, then this week's big economic news (inflation, jobs reports, interest-rate decisions...) from the ForexFactory calendar, with what each event means. Each event links to its **official source** (BLS, the Fed, BEA, ECB, Bank of England, Bank of Japan...) and to **news about it**. On days with big US news, the ideas and 0DTE show a warning |
 | **Market News** | Today's market headlines in your language, each linked to the original article |
 | **Look Up a Stock** | A chart you can customise (see below), **key statistics** like on Yahoo Finance (day's range, market cap, beta, P/E, EPS, dividend, earnings date…), and a plain-English explanation of what every source says. Includes a **★ Add to My Watchlist** button |
 | **Price Alerts** | Type an alert like **NVDA above 150**, **TSLA below 200** or **AAPL move 5%**. Alerts are checked on every refresh and every 5 minutes, and you get a desktop notification. On Android they're checked about every 30 minutes even when the app is closed, and arrive as phone notifications |
